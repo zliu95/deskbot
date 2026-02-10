@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deskbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="assets/logo.svg" alt="Deskbot" />
+          <div>
+            <h1>Deskbot</h1>
+            <p class="tagline">轻量桌面 AI · 本地模式</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-row">
+            <h2>本地提醒</h2>
+            <div class="panel-actions">
+              <button class="link" id="refresh-reminders" type="button">刷新</button>
+              <button class="link" id="open-reminders" type="button">更多</button>
+            </div>
+          </div>
+          <div id="reminders" class="reminder-list">
+            <p class="note">暂无提醒</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-row">
+            <h2>Skills</h2>
+            <div class="panel-actions">
+              <button class="link" id="refresh-skills" type="button">刷新</button>
+              <button class="link" id="open-skills-modal" type="button">添加技能</button>
+            </div>
+          </div>
+          <div id="skills" class="skills-list">
+            <p class="note">暂无技能</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-row">
+            <h2>系统设置</h2>
+            <button class="link" id="open-settings" type="button">打开</button>
+          </div>
+          <p class="note">配置默认模型与 API Key。</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Assistant Console</p>
+            <h2>你的专属工作流空间</h2>
+          </div>
+          <div class="pill-group">
+            <span class="pill">Focus</span>
+            <span class="pill">Structured</span>
+            <span class="pill">Calm</span>
+          </div>
+        </header>
+
+        <section id="chat" class="chat">
+          <div class="empty" id="empty">
+            <h3>开始对话</h3>
+            <p>输入问题，或点击左侧快捷动作，即可生成回应。</p>
+          </div>
+        </section>
+
+        <form id="composer" class="composer">
+          <div class="composer-inner">
+            <label for="input">输入你的请求</label>
+            <textarea id="input" rows="1" placeholder="例如：帮我规划今天的 3 个关键目标"></textarea>
+          </div>
+          <div class="composer-actions">
+            <button type="button" id="reset" class="ghost">清空对话</button>
+            <button type="submit" id="send" class="primary">发送</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="renderer.js" defer></script>
+
+    <div class="modal" id="reminder-modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3>提醒列表</h3>
+          <button type="button" class="link" id="close-reminders">关闭</button>
+        </div>
+        <div class="modal-body" id="reminder-modal-body">
+          <p class="note">暂无提醒</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="skills-modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3>添加 Skills</h3>
+          <button type="button" class="link" id="close-skills">关闭</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-actions">
+            <button class="ghost" id="import-skill" type="button">导入技能</button>
+            <button class="ghost" id="open-skills" type="button">打开目录</button>
+          </div>
+          <div id="skills-modal-list" class="skills-modal-list">
+            <p class="note">暂无内置技能</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="settings-modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3>系统设置</h3>
+          <button type="button" class="link" id="close-settings">关闭</button>
+        </div>
+        <div class="modal-body">
+          <form id="settings-form" class="settings-form">
+            <label class="settings-label" for="settings-provider">默认 Provider</label>
+            <select id="settings-provider" class="settings-input">
+              <option value="openai">OpenAI</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="doubao">Doubao</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="qwen">Qwen</option>
+              <option value="glm">GLM</option>
+              <option value="zhipu">Zhipu</option>
+              <option value="groq">Groq</option>
+              <option value="vllm">vLLM</option>
+            </select>
+
+            <label class="settings-label" for="settings-model">默认模型</label>
+            <input id="settings-model" class="settings-input" placeholder="例如：gpt-4o" />
+
+            <label class="settings-label" for="settings-api-key">API Key</label>
+            <input id="settings-api-key" class="settings-input" placeholder="sk-..." />
+
+            <label class="settings-label" for="settings-web-search-key">Web Search API Key (Brave)</label>
+            <input id="settings-web-search-key" class="settings-input" placeholder="Brave API Key" />
+
+            <div class="settings-actions">
+              <button type="button" class="ghost" id="settings-cancel">取消</button>
+              <button type="submit" class="primary" id="settings-save">保存</button>
+            </div>
+            <p class="note">保存后将自动生效。</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

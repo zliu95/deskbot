@@ -1,0 +1,28 @@
+{
+  "name": "deskbot",
+  "version": "0.1.0",
+  "description": "Deskbot desktop app (Electron) - Node rewrite of nanobot",
+  "main": "main/main.js",
+  "bin": {
+    "deskbot": "cli.js"
+  },
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "daemon": "electron . --daemon",
+    "cli": "node cli.js"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.5.0",
+    "better-sqlite3": "^9.4.3",
+    "commander": "^12.1.0",
+    "cron-parser": "^4.9.0",
+    "form-data": "^4.0.0",
+    "jsdom": "^24.1.0",
+    "node-telegram-bot-api": "^0.65.1",
+    "ws": "^8.17.0"
+  },
+  "devDependencies": {
+    "electron": "^29.1.0"
+  }
+}
